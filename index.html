@@ -259,7 +259,7 @@ function tone(f,t0,d,type,vol){try{if(!AC)return;var o=AC.createOscillator(),g=A
 function bell(n){for(var i=0;i<n;i++){var t=i*.55;tone(880,t,1.1,"sine",.5);tone(1760,t,.8,"sine",.25);tone(2640,t,.4,"sine",.12)}try{navigator.vibrate&&navigator.vibrate([250,100,250])}catch(e){}}
 function tick(){tone(1000,0,.12,"square",.2)}
 /* ====================== PLAYER / REEL ====================== */
-var YP=null,YI=0,YL=0,VID="",CTX=null,CUR=null,endLock=0;
+var PV="",YP=null,YI=0,YL=0,VID="",CTX=null,CUR=null,endLock=0;
 function vsTxt(){$("vs").textContent=S.seen[VID]?"✓ Gesehen":"Als gesehen markieren"}
 function savePos(){try{if(CTX||!YP||!YP.getCurrentTime||!VID)return;var t=Math.floor(YP.getCurrentTime()),d=Math.floor(YP.getDuration()||0);if(d&&t>=d-10)delete S.pos[VID];else if(t>5)S.pos[VID]=t;save()}catch(e){}}
 function applyRate(){try{if(YP&&YP.setPlaybackRate)YP.setPlaybackRate(S.rate)}catch(e){}var b=$("rrate").querySelectorAll("button");for(var i=0;i<b.length;i++)b[i].className=(+b[i].getAttribute("data-r")===S.rate)?"on":""}
@@ -267,10 +267,10 @@ function ySC(e){var st=e.data;if(st===1){applyRate();if(!CTX){S.seen[VID]=1;save
 function yEnsure(cb){if(YP)return cb();if(window.YT&&YT.Player)return cb();if(!YL){YL=1;var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);window.onYouTubeIframeAPIReady=function(){if(window.__yq)window.__yq()}}window.__yq=cb;setTimeout(function(){if(!YP&&!(window.YT&&YT.Player)&&window.__yq===cb){window.__yq=null;cb(1)}},5000)}
 function vfall(id,t,st,en){$("vf").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1&start='+Math.floor(st)+(en?'&end='+Math.ceil(en):'')+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="'+esc(t)+'"></iframe>'}
 function pLoad(id,t,st,en){
- if(YP&&YP.loadVideoById){YP.loadVideoById({videoId:id,startSeconds:st});return}
+ if(YP&&YP.loadVideoById){if(PV===id&&YP.seekTo){YP.seekTo(st,true);YP.playVideo();return}PV=id;YP.loadVideoById({videoId:id,startSeconds:st});return}
  $("vf").innerHTML='<div id="yp"></div>';
  yEnsure(function(fail){if(fail||!(window.YT&&YT.Player)){vfall(id,t,st,en);return}
-  try{YP=new YT.Player("yp",{videoId:id,playerVars:{rel:0,playsinline:1,autoplay:1,start:Math.floor(st)},events:{onStateChange:ySC,onReady:function(){applyRate()}}})}catch(e){YP=null;vfall(id,t,st,en)}})}
+  PV=id;try{YP=new YT.Player("yp",{videoId:id,playerVars:{rel:0,playsinline:1,autoplay:1,start:Math.floor(st)},events:{onStateChange:ySC,onReady:function(){applyRate()}}})}catch(e){YP=null;vfall(id,t,st,en)}})}
 function openModal(){$("vtv").classList.add("hide");$("vm").classList.remove("hide")}
 /* Ganzes Video */
 function vplay(id,t,start){savePos();CTX=null;CUR=null;VID=id;S.seen[id]=1;save();vsTxt();$("vt").textContent=t;$("vl").href="https://www.youtube.com/watch?v="+id;
