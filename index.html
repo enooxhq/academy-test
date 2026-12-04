@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="bySTANIS – Boxen lernen: Videos, Partnerübungen, Rundentimer.">
+<meta property="og:title" content="bySTANIS – Combat & Performance">
+<meta property="og:description" content="TRAIN. FIGHT. EVOLVE.">
+<meta property="og:image" content="/academy/assets/og-share.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="bySTANIS">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>bySTANIS – Boxen lernen</title>
+<style>
+:root{--bg:#050505;--card:#111114;--line:#2a2a31;--red:#E10B2D;--red2:#8F0A1E;--rt:#FF3B55;--txt:#F4F4F5;--mut:#9A9AA3;--ok:#2FD27A;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:hidden;
+ background-image:radial-gradient(circle at 50% -10%,#3a0010 0,transparent 55%);background-attachment:fixed}
+.d{font-family:Impact,"Haettenschweiler","Arial Narrow Bold",system-ui,sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1}
+header{padding:calc(10px + env(safe-area-inset-top)) 16px 8px;position:sticky;top:0;background:#0a0a0aee;z-index:5;border-bottom:1px solid var(--line)}
+header div{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:block;height:40px;width:auto}
+header small{color:var(--mut);font-size:12px;letter-spacing:.12em}
+main{padding:14px;max-width:760px;margin:auto}
+h2{font-size:28px;margin:6px 0 4px}h3{font-size:20px;margin:18px 0 8px}
+p.m,.m{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.btn.g{background:#1d1d22;border:1px solid var(--line);color:var(--txt)}
+.btn.s{padding:8px 12px;min-height:36px;font-size:14px}
+.btn:active{filter:brightness(.8)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0a0a0af2;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:8px 2px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:var(--rt)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chk{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:var(--txt);font:inherit;cursor:pointer}
+.chk .bx{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid #555;display:flex;align-items:center;justify-content:center;font-weight:900;color:#000}
+.chk.on{border-color:var(--ok)}.chk.on .bx{background:var(--ok);border-color:var(--ok)}.chk.on b{text-decoration:line-through;color:var(--mut)}
+.chk b{display:block}.chk span{color:var(--mut);font-size:14px}
+.bar{height:8px;background:#222;border-radius:9px;overflow:hidden;border:1px solid #333;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red2),var(--red));transition:width .4s}
+.vid{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0;color:var(--txt);font:inherit;cursor:pointer}
+.vid .th{flex:none;width:112px;height:63px;border-radius:8px;background:#000 center/cover;position:relative}
+.vid .th:after{content:"";position:absolute;left:50%;top:50%;margin:-14px 0 0 -14px;width:28px;height:28px;border-radius:50%;background:#000a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M11 8l9 6-9 6z' fill='%23fff'/%3E%3C/svg%3E")}
+.vid .th i{position:absolute;font-style:normal;font-weight:800;font-size:12px;line-height:1}
+.vid .no{left:5px;top:5px;background:var(--red);color:#fff;border-radius:6px;padding:3px 6px}
+.vid .ck{right:5px;top:5px;background:var(--ok);color:#000;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center}
+.vid.seen{border-color:#1f5a3c}.vid.seen .th{opacity:.7}
+.lv{display:block;margin-top:3px;font-size:11px!important;font-weight:700;letter-spacing:.04em;color:var(--mut)}.lv.l1{color:var(--ok)}.lv.l2{color:#ffb020}.lv.l3{color:var(--rt)}
+.vid b{display:block;font-size:15px;line-height:1.25}.vid span{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:none;background:#1d1d22;border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--red);border-color:var(--red);font-weight:800}
+#vm{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:60;display:flex;align-items:center;justify-content:center;padding:12px}
+.hide{display:none!important}
+.vmb{width:min(960px,100%)}
+.fr{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden}
+.fr iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.tbig{font-size:clamp(84px,26vw,200px);text-align:center;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.tph{text-align:center;font-size:clamp(26px,7vw,48px);letter-spacing:.14em}
+.tm.work{color:var(--ok)}.tm.rest{color:#ffb020}.tm.prep{color:var(--rt)}.tm.done{color:var(--txt)}
+.st{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.st b{min-width:84px;text-align:center;font-size:20px}
+.st .btn{width:44px;padding:0;font-size:22px}
+.pr button{flex:1}
+ul.r{padding-left:20px}ul.r li{margin:6px 0}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#000;background:#ffb020;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.coach{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--rt);flex:none}
+@media(min-width:900px){main,header div{zoom:1.25}}
+button:focus{outline:2px solid var(--rt);outline-offset:2px}
+input,textarea,select{width:100%;background:#0c0c0f;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:15px}
+textarea{resize:vertical;min-height:70px}
+label.f{display:block;margin:8px 0 2px;font-size:13px;color:var(--mut)}
+.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1;background:#1d1d22;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 6px;font:inherit;font-weight:700;cursor:pointer}.seg button.on{background:var(--red);border-color:var(--red)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;background:#2c2c33;display:block}.dots i.on{background:var(--ok)}
+.chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:2px 7px;background:#1d1d22;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+.stp{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:800 13px/1 system-ui;margin-right:8px;vertical-align:middle}
+.eb{display:flex;gap:6px;margin:2px 0 8px;flex-wrap:wrap}.eb button{background:#26262c;border:1px dashed #666;color:var(--txt);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.lc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:var(--txt);font:inherit;cursor:pointer}
+.lc b{display:block;font-size:17px}.lc span.m{display:block;margin-top:2px}
+.vbody{display:flex;flex-wrap:wrap;gap:12px}#vwrap{flex:1 1 560px;min-width:0}#vside{flex:1 1 280px;min-width:0}
+.vmb{width:min(1100px,100%);max-height:100vh;overflow:auto}
+#vside .row .btn{flex:1 1 auto}
+.rb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rb button{flex:1 1 auto;background:#1d1d22;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}.rb button.on{background:var(--red);border-color:var(--red)}.rb button:disabled{opacity:.35}
+#rt{font-size:20px;font-weight:800;margin-top:2px}
+#rdn{color:var(--ok);font-weight:800;margin:4px 0}
+#em{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+.emb{width:min(560px,100%);background:#111114;border:1px solid var(--line);border-radius:12px;padding:14px;margin:auto}
+#ed.on{background:var(--red);border-color:var(--red)}
+@media(min-width:900px){main,header div{zoom:1.15}}
+</style>
+</head>
+<body>
+<header><div><img class="logo" src="/academy/assets/logo-bystanis-dark.svg" alt="bySTANIS" width="160" height="40"><button class="btn g s" id="ed">✎ Bearbeiten</button></div></header>
+<main id="main"></main>
+<nav id="nav">
+ <button data-v="heute" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Heute</button>
+ <button data-v="videos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Lernen</button>
+ <button data-v="partner"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.5 6 5"/></svg>Partner</button>
+ <button data-v="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Timer</button>
+</nav>
+<div id="vm" class="hide" role="dialog" aria-label="Video"><div class="vmb">
+ <div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="vt" style="font-size:15px"></b><span class="row"><button class="btn g s" id="vt2">📺 TV</button><button class="btn g s" id="vs"></button><button class="btn g s" id="vx">✕ Schließen</button></span></div>
+ <div class="vbody">
+  <div id="vwrap"><div class="fr" id="vf"></div><p class="m" style="margin-top:6px">Läuft nicht? <a id="vl" href="#" target="_blank" rel="noopener" style="color:var(--rt)">Auf YouTube öffnen</a></p></div>
+  <div id="vside">
+   <div id="vreel" class="hide">
+    <div class="dots" id="rdots"></div>
+    <div id="rt"></div><div class="m" id="rn" style="font-size:15px;color:var(--txt)"></div><div id="rdn" class="hide">Clip fertig</div>
+    <div class="rb"><button id="rprev">◀ Zurück</button><button id="rnext">Weiter ▶</button></div>
+    <div class="rb"><button id="rrm"></button></div>
+   </div>
+   <div class="m" style="margin-top:4px">Geschwindigkeit</div>
+   <div class="rb" id="rrate"><button data-r="1">1×</button><button data-r="0.75">0,75×</button><button data-r="0.5">0,5×</button><button data-r="0.25">0,25×</button></div>
+   <div id="vedit" class="hide"><div class="m">Bearbeiten</div><div class="rb" id="vedb"></div></div>
+   <div id="vfullbtn" class="hide"><button class="btn g s" id="vorig">Ganzes Video ab hier</button></div>
+   <p class="m" id="vhint" style="margin-top:8px">Tasten: ← → Clip, L Wiederholen, S Zeitlupe, Esc schließen. Wischen ↑↓ auf dem Text.</p>
+  </div>
+ </div>
+ <div id="vtv" class="card hide" style="margin-top:8px;font-size:14px;max-height:34vh;overflow:auto"><b>Auf den Fernseher bringen</b><br>Direktes Streamen (AirPlay/Cast) kann eine Web-App nicht auslösen. Zuverlässig geht Spiegeln, kostenlos:<br>
+ <b>iPhone/iPad:</b> Kontrollzentrum → Bildschirmsynchronisierung → TV wählen (TV muss AirPlay können, z. B. viele Samsung ab 2018). Video im Vollbild starten.<br>
+ <b>Samsung-TV:</b> AirPlay (iPhone) oder SmartThings/Smart View (Android). Oder im TV-Browser <b>enooxhq.github.io/academy</b> öffnen, dann läuft die App direkt auf dem TV.<br>
+ <b>Fire TV:</b> kein AirPlay. Bildschirmspiegelung (Android) oder Silk-Browser öffnen und dort die Adresse eingeben.<br>
+ <span class="m">Hinweis: Auf manchen Geräten blendet YouTube selbst ein Cast-/AirPlay-Symbol im Player ein, das ist nicht garantiert.</span></div>
+</div></div>
+<div id="em" class="hide"><div class="emb"><b id="et" style="font-size:18px"></b><div id="ef"></div><div class="row" id="eb" style="margin-top:12px"></div></div></div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function ts(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+function pt(str){str=String(str).replace(",",".").trim();if(/^\d+(\.\d+)?$/.test(str))return +str;var p=str.split(":"),n=0;for(var i=0;i<p.length;i++)n=n*60+(+p[i]||0);return n}
+function vid(s){var m=String(s).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);if(m)return m[1];s=String(s).trim();return /^[\w-]{11}$/.test(s)?s:""}
+function up(el,sel){while(el&&el!==document){if(el.getAttribute&&el.getAttribute(sel))return el;el=el.parentNode}return null}
+/* ====================== DEFAULT-INHALTE ====================== */
+/* Video: [ID, Titel, Kanal, Stufe 1/2/3, Modus S/P/B] – Reihenfolge = Lernreihenfolge */
+var LV=["","Anfänger","Mittel","Fortgeschritten"],STN=["Neu","Geübt","Sicher","Beherrscht"],MODES=[["","Alle"],["S","Solo"],["P","Partner"],["B","Boxsack"]],MN={S:"Solo",P:"Partner",B:"Boxsack"};
+var DEF={cats:[
+ {k:"basics",n:"Basics",d:"Grundstellung und erste Schläge. Hier anfangen.",v:[
+  ["KSZk17UTfLc","Grundstellung, Beinarbeit, erste Kombinationen","uebungenzuhause",1,"S"],
+  ["52igfdu8FG4","Grundstellung / Kampfstellung","Kickbox Eliteclub",1,"S"],
+  ["e8P9NvCP1BM","45 Min Boxtraining zum Mitmachen (ohne Sack)","Michael Eifert",2,"S"]]},
+ {k:"bein",n:"Beinarbeit",d:"Das Wichtigste: stabil stehen, sauber bewegen.",v:[
+  ["wKrc7lvnwu0","Beinarbeit für Anfänger","Konne Boxen",1,"S"],
+  ["ER-0k89f314","4 häufige Fehler bei der Beinarbeit","Coach Ferhat",1,"S"],
+  ["GTnIPuZSaU8","Beinarbeit – das Fundament","Maurice Weber",1,"S"],
+  ["ratjNJT24gc","Champ Camp: Beinarbeit, Schläge, Ausweichen","Coach Ferhat",2,"S"],
+  ["TDUrkDLMWj8","12 Übungen Beinarbeit (70 Min, zum Mitmachen)","Leonard Bockting",2,"S"]]},
+ {k:"schatten",n:"Schattenboxen",d:"Solo üben, Technik und Bewegung.",v:[
+  ["JN7z8D9ejDQ","Schattenboxen Masterclass für Anfänger","SY Legacy",1,"S"],
+  ["SfaZY2NNWIo","Schattenboxen lernen in 4 Schritten","Coach Ferhat",1,"S"],
+  ["gEcDbXdKO2k","Grundschritte + Jab/Schlag kombinieren","Tilman Frick",1,"S"],
+  ["I02Qk12jqyc","Schattenboxen: perfektes Solo-Training","einfach MMA",2,"S"]]},
+ {k:"deck",n:"Deckung",d:"Hände hoch, Kinn runter. Schutz zuerst.",v:[
+  ["zLtog_9mxkU","Verteidigung: Doppeldeckung (Philly Shell)","Konne Boxen",1,"S"],
+  ["Fq-INs3lzqc","Deckung: lange, mittlere, kurze Distanz","Academy Hamburg",1,"S"],
+  ["JYCT2WjEyQk","Deckung nach dem Schlag trainieren","MGM Bxng",2,"S"],
+  ["HOTkotY9zkM","Aktive Verteidigung: Block, Parieren, Gegenschlag","Art Shev",2,"S"]]},
+ {k:"ausw",n:"Ausweichen",d:"Kopf aus der Schusslinie. Das nimmt Angst.",v:[
+  ["We3GvnxhsuQ","Meidbewegungen: Schlägen ausweichen","BuschkampBros",1,"S"],
+  ["MC8mEoBOJ3M","Ausweichen üben mit Poolnudeln","Keilerei",1,"P"],
+  ["Xmv-lU1x5Qk","Slip Line: Kopfbewegung mit Seil","Art Shev",2,"S"],
+  ["4CCAO8cC9z4","Ausweichen Stufe 4 (Kombinationen)","Peter Mettler",3,"S"]]},
+ {k:"leiter",n:"Leiter-Drills",d:"Fußarbeit mit Koordinationsleiter. Ersatz: Leiter mit Klebeband auf den Boden kleben.",v:[
+  ["kDxtx8suFd8","Beinarbeit im Boxen verbessern","uebungenzuhause",1,"S"],
+  ["Haath28XYhw","Beinarbeit mit Koordinationsleiter","Michael Eifert",2,"S"],
+  ["nveLGK59Npc","6 Leiter-Übungen hintereinander","Michael Eifert",2,"S"]]},
+ {k:"speed",n:"Schnelligkeit",d:"Schnelle Hände, Seilspringen, Reaktion.",v:[
+  ["bkUZiZPKMWg","Seilspringen lernen (Anfänger)","Michael Eifert",1,"S"],
+  ["DB58M3o434Q","Seilspringen wie ein Profi","Mr Boxing",1,"S"],
+  ["4-ZoRjNtnlA","Schnellere Schläge trainieren","Coach Ferhat",2,"S"],
+  ["c1v25VT9oyw","Doppelendball: Reaktion und Tempo","uebungenzuhause",2,"S"]]},
+ {k:"partner",n:"Partner & Pratzen",d:"Zu zweit üben, mit Kumpel oder Trainer.",v:[
+  ["0KTXfB8L8i0","Partnerübungen für Anfänger (5 ohne, 5 mit Handschuhen)","Michael Eifert",1,"P"],
+  ["tiYrNAdUoEE","Pratzen halten für Anfänger","ExitAsia",1,"P"],
+  ["6fqVFHM9Lc4","Pratzentraining für Anfänger","SoloFitnessArmy",1,"P"],
+  ["rTsb8yAA1gY","Pratzen: Reaktions-Schlagübung","Boxakademie Regensburg",2,"P"]]},
+ {k:"spar",n:"Sparring & Sack",d:"Angst vor Treffern abbauen, Sandsack.",v:[
+  ["blIKTVYTeqA","Sparring für Anfänger: Angst überwinden","Coach Ferhat",1,"P"],
+  ["t3A8ZzMLKFg","7 Boxsack-Übungen für Anfänger","Coach Ferhat",1,"B"],
+  ["hfCMTADSA5s","Sandsack & Sparring für Anfänger","Coach Ferhat",2,"BP"]]}
+],
+/* Lektionen: Clips mit geprüften Zeiten aus den Transkripten (automatische Untertitel, ±2 s) */
+lessons:[
+ {id:"l_grund",t:"Grundstellung",lv:1,m:"SPB",goal:"Sicher stehen, ohne nachzudenken: Füße, Gewicht, Hände, Kinn.",
+  pts:["Starke Hand und starker Fuß nach hinten. Rechtshänder: linker Fuß vorn (Orthodox). Linkshänder spiegeln.","Füße etwa schulterbreit, Gewicht auf Vor- und Mittelfuß, Knie weich, Spannung in den Beinen.","Fäuste immer geschlossen, Hände am Kopf, Ellbogen nah an den Rippen, Kinn runter, Körper leicht seitlich eindrehen."],
+  clips:[{v:"KSZk17UTfLc",s:48,e:76,t:"Welche Auslage ist deine?",n:"Mit welcher Hand haust du intuitiv auf den Tisch? Das ist die starke Hand und sie steht hinten."},
+   {v:"KSZk17UTfLc",s:76,e:133,t:"Füße und Gewicht",n:"Fersen drehen, Winkel ca. 90°, Gewicht auf Vor- und Mittelfuß mit Spannung in den Beinen."},
+   {v:"KSZk17UTfLc",s:133,e:186,t:"Hände: Faust zu, Ellbogen an den Körper",n:"Nur eine geschlossene Faust schützt. Ellbogen drückt an die Rippen, Kinn nach unten."},
+   {v:"KSZk17UTfLc",s:217,e:255,t:"Hände nicht zu hoch, Körper eindrehen",n:"Hände etwas runterhängen lassen, damit du mit Handschuhen noch siehst. Leicht eindrehen bietet weniger Fläche."}],
+  ex:{S:"Vor dem Spiegel: Auslage aufbauen, 5 Sekunden halten, locker schütteln, neu aufbauen. Danach Füße, Gewicht, Hände, Kinn prüfen.",P:"Partner schaut von vorn und von der Seite und nennt pro Wiederholung einen Fehler. Dann tauschen.",B:"Vor dem Sack: Abstand so, dass die Führhand ihn berührt. Auslage prüfen, 5 Sekunden halten, Schritt zurück, neu aufbauen."},
+  tm:[3,60,30],errs:["Füße zu eng oder flach auf den Fersen","Hand ist offen statt Faust","Hände hängen tief, Ellbogen weg vom Körper","Kinn oben, Blick nach unten","Zu frontal zum Gegner, viel Angriffsfläche"],
+  test:"5 × hintereinander die Auslage einnehmen, ohne Korrektur. Handyvideo oder Partner bestätigt alle vier Punkte: Füße, Gewicht, Hände, Kinn."},
+ {id:"l_bein",t:"Beinarbeit",lv:1,m:"SPB",goal:"In alle Richtungen bewegen und nach jedem Schritt wieder in der Auslage stehen.",
+  pts:["Kleine Schritte. Nach jeder Bewegung wieder breit in der Auslage stehen, wie auf Schienen.","Füße nie überkreuzen und nicht zusammenziehen. Der Fuß in Bewegungsrichtung geht zuerst, der andere folgt.","Gewicht auf den Fußballen, nicht auf den Fersen. Nicht nur vor und zurück gehen, auch Winkel und Kreise nutzen."],
+  clips:[{v:"KSZk17UTfLc",s:271,e:320,t:"Viereck: vor, seitlich, zurück",n:"Ein Viereck im Raum: Schritt vor, Schritt zur Seite, Schritt zurück, Schritt zur Seite. Nach jedem Schritt wieder Auslage."},
+   {v:"KSZk17UTfLc",s:388,e:414,t:"Anleitung: 10 links, 10 rechts",n:"10 × linksrum, 10 × rechtsrum, kurz Pause, drei Sätze. Erst langsam und einfach."},
+   {v:"KSZk17UTfLc",s:532,e:564,t:"Klebeband-Übung",n:"Zwei Streifen Klebeband auf den Boden. Bei jedem Schritt die Streifen wieder treffen, Gewicht auf dem Fuß."},
+   {v:"ER-0k89f314",s:16,e:47,t:"Fehler: Füße kreuzen oder zu eng",n:"Beim seitlichen Gehen kommen die Füße nie zusammen. Sonst bist du instabil und fällst leichter."},
+   {v:"ER-0k89f314",s:103,e:137,t:"Fehler: auf den Fersen stehen",n:"Auf den Fersen kommst du nicht schnell weg. Immer auf den Fußballen, wie ein Raubtier."},
+   {v:"ER-0k89f314",s:273,e:318,t:"Winkel nutzen: im Kreis gehen",n:"Nicht nur vor und zurück. Im Kreis gehen und Winkel wechseln macht dich unberechenbar."}],
+  ex:{S:"Viereck: 10 × linksrum, 10 × rechtsrum, kurz Pause, 3 Sätze. Dann Klebeband: zwei Streifen auf den Boden, bei jedem Schritt wieder treffen.",P:"Spiegeln: Partner geht vor, zurück, seitlich, du hältst Abstand und Auslage. Nach 1 Minute tauschen.",B:"Um den Sack kreisen: kleine Schritte, gleicher Abstand zum Sack, nach jedem Schritt Auslage."},
+  tm:[3,60,30],errs:["Füße kreuzen oder kommen zusammen","Auf den Fersen, Gewicht kippt nach hinten","Schritte zu groß, Fuß wird nachgezogen","Nur vor und zurück, nie seitlich oder im Kreis","Nach dem Schritt keine Auslage mehr"],
+  test:"3 Sätze Viereck ohne gekreuzte oder zusammengezogene Füße. Nach jedem Schritt steht die Auslage wieder. Handyvideo zur Kontrolle."},
+ {id:"l_jab",t:"Jab (Führhand)",lv:1,m:"SPB",goal:"Die Führhand sauber und locker nach vorn schlagen, Hand kommt zurück, Stand bleibt stabil.",
+  pts:["Fuß und Führhand gehen gleichzeitig nach vorn. Beine bleiben fest, der Oberkörper darf locker sein.","Erst langsam und sauber, dann schneller. Das Tempo kommt vom Können, nicht vom Verkrampfen.","Nach dem Schlag kommt die Hand auf demselben Weg zurück ans Kinn."],
+  clips:[{v:"KSZk17UTfLc",s:875,e:905,t:"Jab mit Schritt nach vorn",n:"Linkes Bein und linke Hand gehen gleichzeitig los. Erst die ersten Wiederholungen langsam und lang schlagen."},
+   {v:"KSZk17UTfLc",s:905,e:943,t:"Langsam, sauber, dann schneller",n:"Die Beine bleiben fest. Oben darfst du flexibel sein und dem Gegner kein festes Ziel bieten."},
+   {v:"KSZk17UTfLc",s:975,e:1003,t:"Rückwärts schlagen: Distanz halten",n:"Auch im Rückwärtsgang schlagen. So kommt dir jemand nicht zu nah."}],
+  ex:{S:"Vor dem Spiegel: 3 Sätze à 10 langsame Jabs, Hand jedes Mal zurück ans Kinn. Danach 1 Minute Jab mit Schritt vor und zurück.",P:"Partner hält die Handfläche auf Armlänge als Ziel. Du triffst sie mit dem Jab, Hand sofort zurück ans Kinn. Partner bewegt das Ziel leicht. 3 × 1 Minute.",B:"Jab auf den Sack mit 50 % Kraft. Fuß und Hand gleichzeitig, Hand kommt zurück. 3 × 1 Minute."},
+  tm:[3,60,30],errs:["Hand bleibt vorn oder sinkt nach dem Schlag","Fuß und Hand starten nicht gleichzeitig","Kinn geht hoch, Schulter ist nicht oben","Verkrampft und zu schnell, Technik leidet","Stand wackelt, Gewicht kippt"],
+  test:"3 × 10 Jabs. Bei jedem kommt die Hand zurück ans Kinn und die Füße bleiben stabil. Partner oder Handyvideo prüft."}
+],
+rout:[
+ ["Aufwärmen","2 Min","Schultern, Hüfte, Handgelenke kreisen, locker auf der Stelle hüpfen.",120],
+ ["Grundstellung & Beinarbeit","2 Min","Füße schulterbreit, Führfuß vorn, Knie weich. Vor, zurück, seitlich. Füße nie kreuzen.",120],
+ ["Jab – Gerade langsam","2 Min","Vor dem Spiegel. Schlag raus, Hand sofort zurück ans Kinn. Langsam und sauber.",120],
+ ["Schattenboxen","2 Min","2 Runden à 1 Min. Schlagen, dann Kopf weg (links/rechts), Hände oben.",120],
+ ["Ausweichen","1 Min","Leicht in die Knie, Kopf seitlich aus der Mitte. Augen immer nach vorn.",60],
+ ["Ausatmen & Lockern","1 Min","Arme ausschütteln, ruhig durch die Nase ein, langsam durch den Mund aus.",60]],
+drills:[
+ ["Spiegeln","3 × 1 Min, ohne Handschuhe","Einer führt (vor, zurück, seitlich), der andere hält Abstand und spiegelt. Dann tauschen."],
+ ["Hand berühren","3 × 1 Min, ohne Handschuhe","Partner hält eine Hand hin. Du triffst sie mit dem Jab, Abstand und Timing lernen. Hand zurück ans Kinn."],
+ ["Ausweichen auf Zuruf","3 × 1 Min","Partner schiebt langsam eine offene Hand an dir vorbei. Du gehst aus der Linie. Tempo steigern, wenn es sitzt."],
+ ["Pratzen 1-2","3 × 2 Min","Partner hält Pratzen. Du schlägst 1-2, dann sofort Deckung. Partner gibt Kommando."],
+ ["Leichtes Treffen","3 × 1 Min, mit Handschuhen","Nur Körper, nur Tempo 30 %. Ziel ist spüren und ruhig bleiben, nicht gewinnen."]],
+rules:["Handschuhe, Mundschutz (und Tiefschutz) immer, auch beim leichten Üben.","Tempo und Kraft max. 30 %. Kopf nur berühren, nie durchschlagen.","Wer „Stopp“ sagt, ist sofort aus der Übung. Kein Ego.","Nach jedem Schlag zurück in die Deckung. Das zählt mehr als der Treffer.","Augen offen, ausatmen, locker bleiben. Treffer gehören am Anfang dazu und tun bei 30 % wenig.","Lernen vor Gewinnen: nach der Runde kurz sagen, was gut ging."]};
+/* ====================== ZUSTAND ====================== */
+var D=null;try{D=JSON.parse(localStorage.getItem("cfa6")||"null")}catch(e){D=null}
+var DATA=D||DEF;
+function mut(){if(DATA===DEF){D=clone(DEF);DATA=D}}
+function saveD(){try{localStorage.setItem("cfa6",JSON.stringify(D))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+var S;try{S=JSON.parse(localStorage.getItem("cfa5")||"{}")}catch(e){S={}}
+if(S.day!==today()){if(S.day&&S.n===DATA.rout.length){S.streak=(S.streak||0)+1}else if(S.day){S.streak=0}S.day=today();S.c=[];S.n=0}
+S.c=S.c||[];S.seen=S.seen||{};S.pos=S.pos||{};S.les=S.les||{};if(!S.rate)S.rate=1;if(S.rm==null)S.rm=0;
+function save(){try{localStorage.setItem("cfa5",JSON.stringify(S))}catch(e){}}save();
+var view="heute",cat="basics",mode="",vsub="les",lid="",lmode="",EDIT=false;
+function mv(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var x=a[i];a[i]=a[j];a[j]=x}
+function lesson(id){for(var i=0;i<DATA.lessons.length;i++)if(DATA.lessons[i].id===id)return DATA.lessons[i];return null}
+function vinfo(id){for(var i=0;i<DATA.cats.length;i++)for(var j=0;j<DATA.cats[i].v.length;j++)if(DATA.cats[i].v[j][0]===id)return DATA.cats[i].v[j];return null}
+function thumb(id){return "https://i.ytimg.com/vi/"+id+"/mqdefault.jpg"}
+function seenN(c){var n=0;for(var i=0;i<c.v.length;i++)if(S.seen[c.v[i][0]])n++;return n}
+function prog(id){return S.les[id]||{st:0,er:[]}}
+function dots(n){return '<span class="dots"><i'+(n>0?' class="on"':'')+'></i><i'+(n>1?' class="on"':'')+'></i><i'+(n>2?' class="on"':'')+'></i></span>'}
+function eb(h){return EDIT?'<div class="eb">'+h+'</div>':''}
+function ebtn(a,i,l,extra){return '<button data-a="'+a+'" data-i="'+i+'"'+(extra||"")+'>'+l+'</button>'}
+function ebar(p,i,len){return ebtn(p+"E",i,"✎ Ändern")+ebtn(p+"U",i,"↑")+ebtn(p+"D",i,"↓")+ebtn(p+"X",i,"🗑")}
+/* ====================== TON ====================== */
+var AC;
+function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}}
+function tone(f,t0,d,type,vol){try{if(!AC)return;var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;o.connect(g);g.connect(AC.destination);var t=AC.currentTime+t0;g.gain.setValueAtTime(vol||.4,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function bell(n){for(var i=0;i<n;i++){var t=i*.55;tone(880,t,1.1,"sine",.5);tone(1760,t,.8,"sine",.25);tone(2640,t,.4,"sine",.12)}try{navigator.vibrate&&navigator.vibrate([250,100,250])}catch(e){}}
+function tick(){tone(1000,0,.12,"square",.2)}
+/* ====================== PLAYER / REEL ====================== */
+var YP=null,YI=0,YL=0,VID="",CTX=null,CUR=null,endLock=0;
+function vsTxt(){$("vs").textContent=S.seen[VID]?"✓ Gesehen":"Als gesehen markieren"}
+function savePos(){try{if(CTX||!YP||!YP.getCurrentTime||!VID)return;var t=Math.floor(YP.getCurrentTime()),d=Math.floor(YP.getDuration()||0);if(d&&t>=d-10)delete S.pos[VID];else if(t>5)S.pos[VID]=t;save()}catch(e){}}
+function applyRate(){try{if(YP&&YP.setPlaybackRate)YP.setPlaybackRate(S.rate)}catch(e){}var b=$("rrate").querySelectorAll("button");for(var i=0;i<b.length;i++)b[i].className=(+b[i].getAttribute("data-r")===S.rate)?"on":""}
+function ySC(e){var st=e.data;if(st===1){applyRate();if(!CTX){S.seen[VID]=1;save();vsTxt()}if(!YI)YI=setInterval(savePos,4000)}else{if(YI){clearInterval(YI);YI=0}savePos();if(st===0&&CTX)endClip()}}
+function yEnsure(cb){if(YP)return cb();if(window.YT&&YT.Player)return cb();if(!YL){YL=1;var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);window.onYouTubeIframeAPIReady=function(){if(window.__yq)window.__yq()}}window.__yq=cb;setTimeout(function(){if(!YP&&!(window.YT&&YT.Player)&&window.__yq===cb){window.__yq=null;cb(1)}},5000)}
+function vfall(id,t,st,en){$("vf").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1&start='+Math.floor(st)+(en?'&end='+Math.ceil(en):'')+'" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="'+esc(t)+'"></iframe>'}
+function pLoad(id,t,st,en){
+ if(YP&&YP.loadVideoById){YP.loadVideoById({videoId:id,startSeconds:st});return}
+ $("vf").innerHTML='<div id="yp"></div>';
+ yEnsure(function(fail){if(fail||!(window.YT&&YT.Player)){vfall(id,t,st,en);return}
+  try{YP=new YT.Player("yp",{videoId:id,playerVars:{rel:0,playsinline:1,autoplay:1,start:Math.floor(st)},events:{onStateChange:ySC,onReady:function(){applyRate()}}})}catch(e){YP=null;vfall(id,t,st,en)}})}
+function openModal(){$("vtv").classList.add("hide");$("vm").classList.remove("hide")}
+/* Ganzes Video */
+function vplay(id,t,start){savePos();CTX=null;CUR=null;VID=id;S.seen[id]=1;save();vsTxt();$("vt").textContent=t;$("vl").href="https://www.youtube.com/watch?v="+id;
+ $("vreel").classList.add("hide");$("vs").classList.remove("hide");$("vfullbtn").classList.add("hide");$("vhint").classList.add("hide");edBar();openModal();
+ pLoad(id,t,start!=null?start:(S.pos[id]||0),0)}
+/* Reel: Clips einer Lektion */
+function rplay(l,i){savePos();if(i<0||i>=l.clips.length)return;var c=l.clips[i];CTX={l:l,i:i};CUR=c;VID=c.v;endLock=0;
+ var vi=vinfo(c.v);$("vt").textContent=l.t+" · Clip "+(i+1)+"/"+l.clips.length;$("vl").href="https://www.youtube.com/watch?v="+c.v+"&t="+Math.floor(c.s)+"s";
+ $("vs").classList.add("hide");$("vreel").classList.remove("hide");$("vfullbtn").classList.remove("hide");$("vhint").classList.remove("hide");
+ var h="";for(var k=0;k<l.clips.length;k++)h+='<i'+(k===i?' class="on"':'')+'></i>';$("rdots").innerHTML=h;
+ $("rt").textContent=c.t+"  ("+ts(c.s)+"–"+ts(c.e)+")";$("rn").textContent=c.n||"";$("rdn").classList.add("hide");
+ $("rprev").disabled=i===0;$("rnext").disabled=i>=l.clips.length-1;rmTxt();edBar();openModal();
+ pLoad(c.v,c.t,c.s,c.e)}
+function rmTxt(){$("rrm").textContent=["🔁 Wiederholen","⏭ Danach weiter","⏹ Danach stopp"][S.rm]}
+function endClip(){if(!CTX||!YP)return;var now=Date.now();if(now-endLock<800)return;endLock=now;
+ if(S.rm===0){try{YP.seekTo(CUR.s,true);YP.playVideo()}catch(e){}}
+ else if(S.rm===1&&CTX.i<CTX.l.clips.length-1){rplay(CTX.l,CTX.i+1)}
+ else{try{YP.pauseVideo()}catch(e){}$("rdn").classList.remove("hide")}}
+setInterval(function(){if(!CTX||!YP||!YP.getCurrentTime||$("vm").classList.contains("hide"))return;try{if(YP.getPlayerState&&YP.getPlayerState()!==1)return;if(YP.getCurrentTime()>=CUR.e-.15)endClip()}catch(e){}},250);
+function vclose(){savePos();try{if(YP&&YP.pauseVideo)YP.pauseVideo();else $("vf").innerHTML=""}catch(e){}$("vm").classList.add("hide");CTX=null;rerender(true)}
+function rerender(keep){go(view,keep)}
+function rstep(d){if(CTX)rplay(CTX.l,CTX.i+d)}
+/* Bearbeiten-Leiste im Player */
+function edBar(){var h="",ve=$("vedit");if(!EDIT){ve.classList.add("hide");return}ve.classList.remove("hide");
+ if(CTX){h='<button data-p="sets">Start = jetzt</button><button data-p="sete">Ende = jetzt</button><button data-p="ctext">✎ Clip-Text</button><button data-p="cnew">＋ Neuer Clip</button><button data-p="cdel">🗑 Clip</button>'}
+ else{h='<select id="pl_les" style="flex:1 1 140px">';for(var i=0;i<DATA.lessons.length;i++)h+='<option value="'+esc(DATA.lessons[i].id)+'">'+esc(DATA.lessons[i].t)+'</option>';h+='</select><button data-p="cfromv">✂ Clip ab jetzt (30 s) in Lektion</button>'}
+ $("vedb").innerHTML=h}
+function nowT(){try{return Math.floor(YP.getCurrentTime())}catch(e){return 0}}
+var PACT={
+ sets:function(){if(!CTX)return;var t=nowT();if(t>=CUR.e){alert("Start muss vor dem Ende liegen");return}mut();var c=DATA.lessons[li()].clips[CTX.i];c.s=t;CUR=c;saveD();rtitle()},
+ sete:function(){if(!CTX)return;var t=nowT();if(t<=CUR.s){alert("Ende muss nach dem Start liegen");return}mut();var c=DATA.lessons[li()].clips[CTX.i];c.e=t;CUR=c;saveD();rtitle()},
+ ctext:function(){if(!CTX)return;clipForm(CTX.l.id,CTX.i)},
+ cnew:function(){if(!CTX)return;var t=nowT();mut();var L=DATA.lessons[li()];L.clips.splice(CTX.i+1,0,{v:CUR.v,s:t,e:t+30,t:"Neuer Clip",n:""});saveD();CTX.l=L;rplay(L,CTX.i+1)},
+ cdel:function(){if(!CTX||!confirm("Diesen Clip löschen?"))return;mut();var L=DATA.lessons[li()];L.clips.splice(CTX.i,1);saveD();vclose()},
+ cfromv:function(){var sel=$("pl_les");if(!sel)return;var t=nowT();mut();for(var i=0;i<DATA.lessons.length;i++)if(DATA.lessons[i].id===sel.value){DATA.lessons[i].clips.push({v:VID,s:t,e:t+30,t:"Neuer Clip",n:""});saveD();alert("Clip gespeichert in „"+DATA.lessons[i].t+"“ (Start "+ts(t)+"). Zeiten und Text kannst du in der Lektion ändern.")}}
+};
+function li(){for(var i=0;i<DATA.lessons.length;i++)if(DATA.lessons[i].id===CTX.l.id)return i;return 0}
+function rtitle(){$("rt").textContent=CUR.t+"  ("+ts(CUR.s)+"–"+ts(CUR.e)+")";$("rn").textContent=CUR.n||""}
+$("vx").onclick=vclose;
+$("vm").onclick=function(e){if(e.target===$("vm"))vclose()};
+$("vs").onclick=function(){if(S.seen[VID])delete S.seen[VID];else S.seen[VID]=1;save();vsTxt()};
+$("vt2").onclick=function(){$("vtv").classList.toggle("hide")};
+$("rprev").onclick=function(){rstep(-1)};$("rnext").onclick=function(){rstep(1)};
+$("rrm").onclick=function(){S.rm=(S.rm+1)%3;save();rmTxt()};
+$("rrate").onclick=function(e){var b=up(e.target,"data-r");if(!b)return;S.rate=+b.getAttribute("data-r");save();applyRate()};
+$("vorig").onclick=function(){if(!CTX)return;var c=CUR,vi=vinfo(c.v);vplay(c.v,vi?vi[1]:c.t,c.s)};
+$("vedit").onclick=function(e){var b=up(e.target,"data-p");if(b&&PACT[b.getAttribute("data-p")])PACT[b.getAttribute("data-p")]()};
+var ty0=null;$("vside").addEventListener("touchstart",function(e){ty0=e.touches[0].clientY});
+$("vside").addEventListener("touchend",function(e){if(ty0==null||!CTX)return;var dy=e.changedTouches[0].clientY-ty0;ty0=null;if(Math.abs(dy)>70)rstep(dy<0?1:-1)});
+document.addEventListener("keydown",function(e){var open=!$("vm").classList.contains("hide"),tg=(e.target.tagName||"");if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return;
+ if(!$("em").classList.contains("hide")){if(e.key==="Escape")$("em").classList.add("hide");return}
+ if(!open)return;if(e.key==="Escape")vclose();else if(CTX&&e.key==="ArrowRight")rstep(1);else if(CTX&&e.key==="ArrowLeft")rstep(-1);
+ else if(e.key==="l"||e.key==="L"){S.rm=S.rm===0?2:0;save();rmTxt()}else if(e.key==="s"||e.key==="S"){S.rate=S.rate===1?0.5:1;save();applyRate()}});
+window.addEventListener("pagehide",savePos);document.addEventListener("visibilitychange",function(){if(document.hidden)savePos()});
+/* ====================== FORMULARE ====================== */
+var FCB=null;
+function closeForm(){$("em").classList.add("hide")}
+function openForm(title,fields,vals,onSave,onDel){
+ var h="";for(var i=0;i<fields.length;i++){var f=fields[i],v=vals[f.k]==null?"":vals[f.k];h+='<label class="f" for="f_'+f.k+'">'+f.l+'</label>';
+  if(f.t==="area")h+='<textarea id="f_'+f.k+'" rows="'+(f.r||3)+'">'+esc(v)+'</textarea>';
+  else if(f.t==="sel"){h+='<select id="f_'+f.k+'">';for(var j=0;j<f.o.length;j++)h+='<option value="'+esc(f.o[j][0])+'"'+(String(f.o[j][0])===String(v)?' selected':'')+'>'+esc(f.o[j][1])+'</option>';h+='</select>'}
+  else if(f.t==="modes"){h+='<div class="seg" id="f_'+f.k+'">';for(var m in MN)h+='<button type="button" data-mm="'+m+'" class="'+(String(v).indexOf(m)>-1?'on':'')+'">'+MN[m]+'</button>';h+='</div>'}
+  else h+='<input id="f_'+f.k+'" value="'+esc(v)+'">';
+  if(f.h)h+='<div class="m" style="font-size:12px">'+f.h+'</div>'}
+ $("et").textContent=title;$("ef").innerHTML=h;
+ var b='<button class="btn" id="e_ok">Speichern</button><button class="btn g" id="e_no">Abbrechen</button>'+(onDel?'<button class="btn g" id="e_del">🗑 Löschen</button>':'');$("eb").innerHTML=b;
+ var mm=$("ef").querySelectorAll("[data-mm]");for(var k=0;k<mm.length;k++)mm[k].onclick=function(){this.className=this.className==="on"?"":"on"};
+ $("e_no").onclick=closeForm;
+ $("e_ok").onclick=function(){var out={};for(var i=0;i<fields.length;i++){var f=fields[i],el=$("f_"+f.k);if(f.t==="modes"){var s="",bs=el.querySelectorAll("button");for(var q=0;q<bs.length;q++)if(bs[q].className==="on")s+=bs[q].getAttribute("data-mm");out[f.k]=s}else out[f.k]=el.value}
+  var r=onSave(out);if(r!==false)closeForm()};
+ if(onDel)$("e_del").onclick=function(){if(confirm("Wirklich löschen?")){onDel();closeForm()}};
+ $("em").classList.remove("hide");$("em").scrollTop=0}
+function lines(s){var a=String(s).split("\n"),o=[];for(var i=0;i<a.length;i++){var x=a[i].replace(/^\s+|\s+$/g,"");if(x)o.push(x)}return o}
+function lvOpts(){return[[1,"Anfänger"],[2,"Mittel"],[3,"Fortgeschritten"]]}
+function lessonForm(id){var L=id?lesson(id):null,nw=!L;if(nw)L={id:"l"+Date.now(),t:"",lv:1,m:"S",goal:"",pts:[],clips:[],ex:{S:"",P:"",B:""},tm:[3,60,30],errs:[],test:""};
+ var vals={t:L.t,lv:L.lv,m:L.m,goal:L.goal,pts:L.pts.join("\n"),exS:L.ex.S,exP:L.ex.P,exB:L.ex.B,tr:L.tm[0],tw:ts(L.tm[1]),tp:ts(L.tm[2]),errs:L.errs.join("\n"),test:L.test};
+ openForm(nw?"Neue Lektion":"Lektion bearbeiten",[{k:"t",l:"Titel"},{k:"lv",l:"Stufe",t:"sel",o:lvOpts()},{k:"m",l:"Übungsarten",t:"modes"},{k:"goal",l:"Ziel",t:"area",r:2},{k:"pts",l:"Merksätze (je Zeile einer)",t:"area",r:4},{k:"exS",l:"Übung Solo",t:"area"},{k:"exP",l:"Übung Partner",t:"area"},{k:"exB",l:"Übung Boxsack",t:"area"},{k:"tr",l:"Timer: Runden"},{k:"tw",l:"Timer: Rundenzeit (m:ss)"},{k:"tp",l:"Timer: Pause (m:ss)"},{k:"errs",l:"Typische Fehler (je Zeile einer)",t:"area",r:4},{k:"test",l:"Prüfkriterium (Beherrscht wenn …)",t:"area"}],vals,function(o){
+  if(!o.t.replace(/\s/g,"")){alert("Bitte einen Titel eingeben");return false}
+  mut();var T=lesson(L.id)||L;T.t=o.t;T.lv=+o.lv;T.m=o.m||"S";T.goal=o.goal;T.pts=lines(o.pts);T.ex={S:o.exS,P:o.exP,B:o.exB};T.tm=[Math.max(1,+o.tr||3),Math.max(5,pt(o.tw)||60),Math.max(0,pt(o.tp)||0)];T.errs=lines(o.errs);T.test=o.test;
+  if(nw)DATA.lessons.push(T);saveD();if(nw){lid=T.id;vsub="lesson"}rerender(true)},
+  nw?null:function(){mut();var a=DATA.lessons;for(var i=0;i<a.length;i++)if(a[i].id===L.id){a.splice(i,1);break}saveD();vsub="les";rerender()})}
+function vidSelect(){var h='<option value="">– aus den Videos wählen –</option>';for(var i=0;i<DATA.cats.length;i++)for(var j=0;j<DATA.cats[i].v.length;j++){var v=DATA.cats[i].v[j];h+='<option value="'+v[0]+'">'+esc(v[1])+'</option>'}return h}
+function clipForm(lessonId,i){var L=lesson(lessonId),nw=i==null,c=nw?{v:L.clips.length?L.clips[L.clips.length-1].v:"",s:0,e:30,t:"",n:""}:L.clips[i];
+ openForm(nw?"Neuer Clip":"Clip bearbeiten",[{k:"v",l:"Video (ID oder YouTube-Link)",h:"Oder aus der Liste wählen:"},{k:"t",l:"Titel"},{k:"s",l:"Start (m:ss)"},{k:"e",l:"Ende (m:ss)",h:"Clips sind am besten 15–60 Sekunden lang."},{k:"n",l:"Erklärung",t:"area"}],{v:c.v,s:ts(c.s),e:ts(c.e),t:c.t,n:c.n},function(o){
+  var id=vid(o.v);if(!id){alert("Video-ID oder Link nicht erkannt");return false}var s=pt(o.s),e=pt(o.e);if(e<=s){alert("Ende muss nach dem Start liegen");return false}
+  mut();var T=lesson(lessonId),n={v:id,s:s,e:e,t:o.t||"Clip",n:o.n};if(nw)T.clips.push(n);else T.clips[i]=n;saveD();if(CTX&&!nw){CUR=T.clips[i];CTX.l=T;rplay(T,i)}rerender(true)},
+  nw?null:function(){mut();lesson(lessonId).clips.splice(i,1);saveD();rerender(true)});
+ var sel=document.createElement("select");sel.innerHTML=vidSelect();sel.onchange=function(){if(sel.value)$("f_v").value=sel.value};$("f_v").parentNode.insertBefore(sel,$("f_v").nextSibling)}
+function catOpts(){var o=[];for(var i=0;i<DATA.cats.length;i++)o.push([DATA.cats[i].k,DATA.cats[i].n]);return o}
+function videoForm(k,j){var C=null,nw=j==null;for(var i=0;i<DATA.cats.length;i++)if(DATA.cats[i].k===k)C=DATA.cats[i];var v=nw?["","","",1,"S"]:C.v[j];
+ openForm(nw?"Video hinzufügen":"Video bearbeiten",[{k:"v",l:"YouTube-Link oder ID"},{k:"t",l:"Titel"},{k:"c",l:"Kanal"},{k:"cat",l:"Kategorie",t:"sel",o:catOpts()},{k:"lv",l:"Stufe",t:"sel",o:lvOpts()},{k:"m",l:"Übungsarten",t:"modes"}],{v:v[0],t:v[1],c:v[2],cat:k,lv:v[3],m:v[4]},function(o){
+  var id=vid(o.v);if(!id){alert("Video-ID oder Link nicht erkannt");return false}mut();var CC=null,i;for(i=0;i<DATA.cats.length;i++)if(DATA.cats[i].k===k)CC=DATA.cats[i];var n=[id,o.t||"Video",o.c,+o.lv,o.m||"S"];
+  if(!nw){CC.v.splice(j,1)}for(i=0;i<DATA.cats.length;i++)if(DATA.cats[i].k===o.cat){if(!nw&&o.cat===k)DATA.cats[i].v.splice(j,0,n);else DATA.cats[i].v.push(n)}saveD();rerender(true)},
+  nw?null:function(){mut();for(var i=0;i<DATA.cats.length;i++)if(DATA.cats[i].k===k)DATA.cats[i].v.splice(j,1);saveD();rerender(true)})}
+function routForm(i){var nw=i==null,r=nw?["","1 Min","",60]:DATA.rout[i];
+ openForm(nw?"Übung hinzufügen":"Übung bearbeiten",[{k:"t",l:"Name"},{k:"a",l:"Dauer (m:ss, zählt der Timer)"},{k:"d",l:"Anleitung",t:"area"}],{t:r[0],a:ts(r[3]),d:r[2]},function(o){
+  if(!o.t.replace(/\s/g,"")){alert("Bitte einen Namen eingeben");return false}var sec=Math.max(5,pt(o.a)||60),lab=sec%60===0?(sec/60)+" Min":ts(sec)+" Min";mut();var n=[o.t,lab,o.d,sec];if(nw)DATA.rout.push(n);else DATA.rout[i]=n;S.c=[];S.n=0;save();saveD();rerender(true)},
+  nw?null:function(){mut();DATA.rout.splice(i,1);S.c=[];S.n=0;save();saveD();rerender(true)})}
+function drillForm(i){var nw=i==null,r=nw?["","3 × 1 Min",""]:DATA.drills[i];
+ openForm(nw?"Partnerübung hinzufügen":"Partnerübung bearbeiten",[{k:"t",l:"Name"},{k:"a",l:"Umfang"},{k:"d",l:"Anleitung",t:"area",r:4}],{t:r[0],a:r[1],d:r[2]},function(o){
+  if(!o.t.replace(/\s/g,"")){alert("Bitte einen Namen eingeben");return false}mut();var n=[o.t,o.a,o.d];if(nw)DATA.drills.push(n);else DATA.drills[i]=n;saveD();rerender(true)},
+  nw?null:function(){mut();DATA.drills.splice(i,1);saveD();rerender(true)})}
+function rulesForm(){openForm("Regeln bearbeiten",[{k:"r",l:"Regeln (je Zeile eine)",t:"area",r:8}],{r:DATA.rules.join("\n")},function(o){mut();DATA.rules=lines(o.r);saveD();rerender(true)})}
+/* Backup */
+function backupJSON(){return JSON.stringify({app:"bySTANIS",v:1,data:DATA,prog:{seen:S.seen,pos:S.pos,les:S.les,streak:S.streak||0}})}
+function showBackup(){var js=backupJSON();$("et").textContent="Backup kopieren";$("ef").innerHTML='<p class="m">Text kopieren und sicher ablegen (Notizen, Mail, ChatGPT). Zum Wiederherstellen unter „Backup einspielen“ einfügen.</p><textarea id="f_bk" rows="8" readonly>'+esc(js)+'</textarea>';
+ $("eb").innerHTML='<button class="btn" id="e_cp">Kopieren</button><button class="btn g" id="e_no">Schließen</button>';$("e_no").onclick=closeForm;
+ $("e_cp").onclick=function(){var ta=$("f_bk");ta.focus();ta.select();var ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(js);ok=true}}catch(e){}if(!ok){try{ok=document.execCommand("copy")}catch(e){}}$("e_cp").textContent=ok?"Kopiert ✓":"Markiert – bitte lange drücken und kopieren"};$("em").classList.remove("hide")}
+function showRestore(){$("et").textContent="Backup einspielen";$("ef").innerHTML='<p class="m">Achtung: ersetzt deine aktuellen Lektionen, Übungen und Fortschritte.</p><textarea id="f_bk" rows="8" placeholder="Backup-Text hier einfügen"></textarea>';
+ $("eb").innerHTML='<button class="btn" id="e_ok">Einspielen</button><button class="btn g" id="e_no">Abbrechen</button>';$("e_no").onclick=closeForm;
+ $("e_ok").onclick=function(){try{var o=JSON.parse($("f_bk").value);if(o.app!=="bySTANIS"||!o.data||!o.data.cats||!o.data.lessons||!o.data.rout||!o.data.drills)throw 1;D=o.data;DATA=D;saveD();if(o.prog){S.seen=o.prog.seen||{};S.pos=o.prog.pos||{};S.les=o.prog.les||{};S.streak=o.prog.streak||0}S.c=[];S.n=0;save();closeForm();go("heute")}catch(e){alert("Das ist kein gültiges Backup")}};$("em").classList.remove("hide")}
+function resetAll(){if(!confirm("Alle Änderungen an Lektionen, Videos, Übungen und Plänen zurücksetzen? Fortschritt bleibt."))return;try{localStorage.removeItem("cfa6")}catch(e){}D=null;DATA=DEF;go(view)}
+/* ====================== TIMER ====================== */
+var T={rounds:3,work:120,rest:60,prep:10,phase:"idle",r:1,end:0,left:0,paused:false,warned:false};
+function mmss(s){s=Math.max(0,s);var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x}
+function tFace(){var b=$("tb");if(!b)return;var ph={idle:"BEREIT",prep:"GLEICH GEHT'S LOS",work:"RUNDE "+T.r+" / "+T.rounds,rest:"PAUSE",done:"FERTIG"}[T.phase];$("tp").textContent=ph;$("tp").className="tph d tm "+T.phase;b.textContent=T.phase==="idle"?mmss(T.work):T.phase==="done"?"0:00":mmss(T.left);b.className="tbig d tm "+T.phase;
+ var go2=$("tgo");if(go2)go2.textContent=T.phase==="idle"||T.phase==="done"?"Start":T.paused?"Weiter":"Pause"}
+function tStart(phase,secs){T.phase=phase;T.left=secs;T.end=Date.now()+secs*1000;T.warned=false;tFace()}
+function tLoop(){if(T.phase==="idle"||T.phase==="done"||T.paused)return;var left=Math.ceil((T.end-Date.now())/1000);
+ if(left!==T.left){T.left=left;if(left>0&&left<=3&&T.phase!=="work")tick();
+  if(T.phase==="work"&&left===10&&T.work>=30&&!T.warned){T.warned=true;tone(1500,0,.15,"square",.3);tone(1500,.25,.15,"square",.3)}
+  if(T.phase==="work"&&left>0&&left<=3)tick()}
+ if(left<=0){if(T.phase==="prep"){bell(1);tStart("work",T.work)}
+  else if(T.phase==="work"){if(T.r>=T.rounds){bell(3);T.phase="done";tFace();return}bell(2);if(T.rest>0)tStart("rest",T.rest);else{T.r++;bell(1);tStart("work",T.work)}}
+  else if(T.phase==="rest"){T.r++;bell(1);tStart("work",T.work)}}
+ tFace()}
+function tGo(){unlock();
+ if(T.phase==="idle"||T.phase==="done"){T.r=1;T.paused=false;tStart("prep",T.prep);bell(0);wake(true);return}
+ if(T.paused){T.paused=false;T.end=Date.now()+T.left*1000}else{T.paused=true;T.left=Math.max(0,Math.ceil((T.end-Date.now())/1000))}tFace()}
+function tReset(){T.phase="idle";T.paused=false;T.r=1;wake(false);tFace()}
+var WL=null;function wake(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request("screen").then(function(w){WL=w}).catch(function(){})}else if(!on&&WL){WL.release();WL=null}}catch(e){}}
+function preset(r,w,p){if(T.phase!=="idle"&&T.phase!=="done")return;T.rounds=r;T.work=w;T.rest=p;T.phase="idle";rTimer()}
+function step(k,dv,mn,mx){if(T.phase!=="idle"&&T.phase!=="done")return;T[k]=Math.min(mx,Math.max(mn,T[k]+dv));T.phase="idle";rTimer()}
+function setTimer(r,w,p){T.rounds=r;T.work=w;T.rest=p;T.phase="idle";go("timer")}
+function rTimer(){
+ $("main").innerHTML='<h2 class="d">Rundentimer</h2><p class="m">Gong bei Start und Ende jeder Runde, Pieptöne in den letzten 3 Sekunden, Warnton 10 Sekunden vor Rundenende.</p>'+
+ '<div class="tph d tm idle" id="tp"></div><div class="tbig d tm idle" id="tb"></div>'+
+ '<div class="row" style="justify-content:center;margin:6px 0 12px"><button class="btn" id="tgo" style="min-width:140px;font-size:20px"></button><button class="btn g" id="trs">Zurück</button></div>'+
+ '<div class="card"><div class="st"><span>Runden</span><button class="btn g" data-s="rounds,-1,1,20">−</button><b>'+T.rounds+'</b><button class="btn g" data-s="rounds,1,1,20">+</button></div>'+
+ '<div class="st"><span>Runde</span><button class="btn g" data-s="work,-15,15,600">−</button><b>'+mmss(T.work)+'</b><button class="btn g" data-s="work,15,15,600">+</button></div>'+
+ '<div class="st"><span>Pause</span><button class="btn g" data-s="rest,-15,0,300">−</button><b>'+mmss(T.rest)+'</b><button class="btn g" data-s="rest,15,0,300">+</button></div></div>'+
+ '<div class="row pr"><button class="btn g s" data-p="3,120,60">Anfänger 3×2:00</button><button class="btn g s" data-p="3,180,60">Sparring 3×3:00</button><button class="btn g s" data-p="4,60,30">Schatten 4×1:00</button></div>'+
+ '<p class="m" style="margin-top:10px">Tipp: Bildschirm bleibt an, solange der Timer läuft. Ton am Handy anschalten (nicht lautlos).</p>';
+ $("tgo").onclick=tGo;$("trs").onclick=tReset;
+ var bs=document.querySelectorAll("[data-s]");for(var i=0;i<bs.length;i++)bs[i].onclick=function(){var a=this.getAttribute("data-s").split(",");step(a[0],+a[1],+a[2],+a[3])};
+ var ps=document.querySelectorAll("[data-p]");for(var j=0;j<ps.length;j++)ps[j].onclick=function(){var a=this.getAttribute("data-p").split(",");preset(+a[0],+a[1],+a[2])};
+ tFace()}
+setInterval(tLoop,200);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tLoop();if(T.phase!=="idle"&&T.phase!=="done"&&!T.paused)wake(true)}});
+/* ====================== ANSICHTEN ====================== */
+function nextLesson(){for(var i=0;i<DATA.lessons.length;i++)if(prog(DATA.lessons[i].id).st<3)return DATA.lessons[i];return null}
+function rHeute(){var R=DATA.rout,n=S.c.length,tot=R.length,h='<div class="row"><img class="coach" src="/academy/assets/coach/haupt.webp" alt=""><div><h2 class="d" style="margin:0">Heute · 10 Minuten</h2><p class="m">Jeden Tag kurz, dafür sauber. Abhaken, was du gemacht hast.</p></div></div>';
+ var nl=nextLesson();if(nl){var p=prog(nl.id);h+='<button class="lc" data-a="next" data-i="'+esc(nl.id)+'"><span class="m" style="font-size:12px;letter-spacing:.08em">DEIN NÄCHSTER SCHRITT</span><b>'+esc(nl.t)+'</b><span class="m">'+STN[p.st]+' · '+nl.clips.length+' Clips · öffnen ▸</span></button>'}
+ h+='<div class="bar"><i style="width:'+(tot?Math.round(n/tot*100):0)+'%"></i></div><p class="m">'+n+' von '+tot+' erledigt'+(S.streak?' · Serie: '+S.streak+' Tag'+(S.streak>1?'e':''):'')+(tot&&n===tot?' · <b style="color:var(--ok)">Geschafft für heute.</b>':'')+'</p>';
+ for(var i=0;i<tot;i++){var on=S.c.indexOf(i)>-1;h+='<button class="chk'+(on?' on':'')+'" data-a="chk" data-i="'+i+'"><span class="bx">'+(on?'✓':'')+'</span><span style="flex:1"><b>'+esc(R[i][0])+' <span style="font-weight:400">· '+esc(R[i][1])+'</span></b><span>'+esc(R[i][2])+'</span></span></button><div class="row" style="margin:-4px 0 4px 0"><button class="btn g s" data-a="tim" data-i="'+i+'">⏱ '+esc(R[i][1])+' starten</button></div>'+eb(ebar("r",i))}
+ if(EDIT)h+='<div class="eb"><button data-a="rA">＋ Übung hinzufügen</button></div>';
+ h+='<p class="m" style="margin-top:14px">Nicht sicher, wie eine Übung geht? Unter „Lernen“ gibt es Lektionen mit kurzen Clips.</p>';
+ h+='<h3 class="d">Daten</h3><div class="row"><button class="btn g s" data-a="bk">💾 Backup kopieren</button><button class="btn g s" data-a="rs">📥 Backup einspielen</button>'+(EDIT?'<button class="btn g s" data-a="reset">↺ Standard wiederherstellen</button>':'')+'</div>';
+ $("main").innerHTML=h}
+function rLessons(){var h='',L=DATA.lessons,any=0;
+ for(var i=0;i<L.length;i++){if(mode&&L[i].m.indexOf(mode)<0)continue;any=1;var p=prog(L[i].id),sum=0;for(var c=0;c<L[i].clips.length;c++)sum+=Math.max(0,L[i].clips[c].e-L[i].clips[c].s);
+  h+='<button class="lc" data-a="lopen" data-i="'+esc(L[i].id)+'"><b>'+(i+1)+' · '+esc(L[i].t)+'</b><span class="m"><span class="chip">'+LV[L[i].lv]+'</span>'+L[i].m.split("").map(function(x){return '<span class="chip">'+MN[x]+'</span>'}).join("")+' '+dots(p.st)+' <span style="margin-left:4px">'+STN[p.st]+'</span></span><span class="m">'+L[i].clips.length+' Clips · '+ts(sum)+' · '+esc(L[i].goal)+'</span></button>'+eb(ebtn("lE",L[i].id,"✎ Ändern")+ebtn("lU",L[i].id,"↑")+ebtn("lD",L[i].id,"↓"))}
+ if(!any)h+='<p class="m">Keine Lektion für diese Übungsart. Alle 34 Videos findest du unter „Ganze Videos“.</p>';
+ if(EDIT)h+='<div class="eb"><button data-a="lnew">＋ Neue Lektion</button></div>';
+ return h+'<p class="m" style="margin-top:10px">Weitere Lektionen folgen. Bis dahin: Ganze Videos mit Lernreihenfolge.</p>'}
+function rAll(){var c=null,all=0,done=0,vis=[],i,j,h;
+ for(i=0;i<DATA.cats.length;i++){var c0=DATA.cats[i];c0.i=i+1;c0.f=[];for(j=0;j<c0.v.length;j++){all++;if(S.seen[c0.v[j][0]])done++;if(!mode||c0.v[j][4].indexOf(mode)>-1)c0.f.push(c0.v[j])}if(c0.f.length||EDIT)vis.push(c0)}
+ for(i=0;i<vis.length;i++)if(vis[i].k===cat)c=vis[i];if(!c){c=vis[0];cat=c.k}
+ h='<div class="bar"><i style="width:'+(all?Math.round(done/all*100):0)+'%"></i></div><p class="m">'+done+' von '+all+' Videos angesehen. Reihenfolge = Lernweg.</p><div class="tabs">';
+ for(i=0;i<vis.length;i++)h+='<button data-a="cat" data-i="'+esc(vis[i].k)+'"'+(vis[i].k===cat?' class="on"':'')+'>'+vis[i].i+' · '+esc(vis[i].n)+(seenN(vis[i])===vis[i].v.length&&vis[i].v.length?' ✓':'')+'</button>';
+ h+='</div><p class="m"><b>'+c.i+' · '+esc(c.n)+'</b> – '+esc(c.d)+' <span style="white-space:nowrap">('+seenN(c)+'/'+c.v.length+')</span></p>';
+ for(j=0;j<c.f.length;j++){var v=c.f[j],sn=S.seen[v[0]],idx=c.v.indexOf(v),md="";if(v[4].indexOf("S")>-1)md+="Solo ";if(v[4].indexOf("P")>-1)md+="Partner ";if(v[4].indexOf("B")>-1)md+="Boxsack";
+  h+='<button class="vid'+(sn?' seen':'')+'" data-a="vp" data-i="'+idx+'"><div class="th" style="background-image:url('+thumb(v[0])+')"><i class="no">'+(idx+1)+'</i>'+(sn?'<i class="ck">✓</i>':'')+'</div><div><b>'+esc(v[1])+'</b><span>'+esc(v[2])+(S.pos[v[0]]?' · <b style="color:var(--rt);display:inline;font-size:12px">weiter ab '+ts(S.pos[v[0]])+'</b>':'')+'</span><span class="lv l'+v[3]+'">'+LV[v[3]]+' · '+md.replace(/ $/,"")+'</span></div></button>'+eb(ebtn("vE",idx,"✎ Ändern")+ebtn("vU",idx,"↑")+ebtn("vD",idx,"↓"))}
+ if(EDIT)h+='<div class="eb"><button data-a="vA">＋ Video hinzufügen</button></div>';
+ return h}
+function rLesson(){var L=lesson(lid);if(!L){vsub="les";return rLessons()}var p=prog(L.id),h='<button class="btn g s" data-a="lback">← Alle Lektionen</button><h2 class="d" style="margin-top:10px">'+esc(L.t)+'</h2><p class="m"><span class="chip">'+LV[L.lv]+'</span>'+L.m.split("").map(function(x){return '<span class="chip">'+MN[x]+'</span>'}).join("")+'</p><p>'+esc(L.goal)+'</p>';
+ h+='<div class="m">Status</div><div class="seg">';for(var s=0;s<4;s++)h+='<button data-a="lst" data-i="'+s+'" class="'+(p.st===s?'on':'')+'">'+STN[s]+'</button>';h+='</div>';
+ /* 1 Lernen */
+ h+='<h3 class="d"><span class="stp">1</span>Lernen</h3>';
+ if(L.clips.length)h+='<button class="btn" data-a="playall" style="width:100%;margin-bottom:6px">▶ Reel starten ('+L.clips.length+' Clips)</button>';
+ for(var i=0;i<L.clips.length;i++){var c=L.clips[i];h+='<button class="vid" data-a="clip" data-i="'+i+'"><div class="th" style="background-image:url('+thumb(c.v)+')"><i class="no">'+(i+1)+'</i></div><div><b>'+esc(c.t)+'</b><span>'+ts(c.s)+'–'+ts(c.e)+' · '+Math.round(c.e-c.s)+' s</span></div></button>'+eb(ebtn("cE",i,"✎ Ändern")+ebtn("cU",i,"↑")+ebtn("cD",i,"↓"))}
+ if(EDIT)h+='<div class="eb"><button data-a="cA">＋ Clip hinzufügen</button></div>';
+ if(L.pts.length){h+='<div class="card"><b>Merke</b><ul class="r">';for(i=0;i<L.pts.length;i++)h+='<li>'+esc(L.pts[i])+'</li>';h+='</ul></div>'}
+ /* 2 Nachmachen */
+ var ms="SPB".split("").filter(function(x){return L.m.indexOf(x)>-1&&L.ex[x]});if(!ms.length)ms=["S"];if(ms.indexOf(lmode)<0)lmode=(mode&&ms.indexOf(mode)>-1)?mode:ms[0];
+ h+='<h3 class="d"><span class="stp">2</span>Nachmachen</h3><div class="seg">';for(i=0;i<ms.length;i++)h+='<button data-a="lm" data-i="'+ms[i]+'" class="'+(lmode===ms[i]?'on':'')+'">'+MN[ms[i]]+'</button>';h+='</div><div class="card">'+esc(L.ex[lmode]||"")+'</div>';
+ h+='<button class="btn g" data-a="ltm">⏱ Timer: '+L.tm[0]+' × '+mmss(L.tm[1])+(L.tm[2]?' · Pause '+mmss(L.tm[2]):'')+'</button>';
+ /* 3 Verstehen */
+ h+='<h3 class="d"><span class="stp">3</span>Verstehen</h3><p class="m">Typische Fehler. Hake ab, was bei dir schon nicht mehr passiert.</p>';
+ for(i=0;i<L.errs.length;i++){var on=p.er.indexOf(i)>-1;h+='<button class="chk'+(on?' on':'')+'" data-a="ler" data-i="'+i+'"><span class="bx">'+(on?'✓':'')+'</span><span style="flex:1"><b>'+esc(L.errs[i])+'</b></span></button>'}
+ /* 4 Beherrschen */
+ h+='<h3 class="d"><span class="stp">4</span>Beherrschen</h3><div class="card">'+esc(L.test||"Kein Prüfkriterium eingetragen.")+'</div><button class="btn'+(p.st===3?' g':'')+'" data-a="ldone">'+(p.st===3?'✓ Beherrscht – zurücksetzen':'Ich beherrsche das')+'</button>';
+ /* Originale */
+ var seen={},ov="";for(i=0;i<L.clips.length;i++){var cv=L.clips[i].v;if(seen[cv])continue;seen[cv]=1;var vi=vinfo(cv);ov+='<button class="vid" data-a="lfull" data-i="'+cv+'"><div class="th" style="background-image:url('+thumb(cv)+')"></div><div><b>'+esc(vi?vi[1]:cv)+'</b><span>'+esc(vi?vi[2]:"Eigenes Video")+' · ganzes Video</span></div></button>'}
+ if(ov)h+='<h3 class="d">Originalvideos</h3>'+ov;
+ if(EDIT)h+='<div class="eb" style="margin-top:12px"><button data-a="lE" data-i="'+esc(L.id)+'">✎ Lektion bearbeiten</button></div>';
+ return h}
+function rVideos(){var h='<h2 class="d">Lernen</h2><div class="seg"><button data-a="sub" data-i="les" class="'+(vsub!=="all"?'on':'')+'">Lektionen</button><button data-a="sub" data-i="all" class="'+(vsub==="all"?'on':'')+'">Ganze Videos</button></div>';
+ if(vsub==="lesson"){$("main").innerHTML=rLesson();return}
+ h+='<div class="seg" style="margin-top:0">';for(var i=0;i<MODES.length;i++)h+='<button data-a="mode" data-i="'+MODES[i][0]+'" class="'+(MODES[i][0]===mode?'on':'')+'">'+MODES[i][1]+'</button>';h+='</div>';
+ $("main").innerHTML=h+(vsub==="all"?rAll():rLessons())}
+function rPartner(){var D2=DATA.drills,h='<h2 class="d">Partner</h2><p class="m">Übungen mit deinem Kumpel, vom leichtesten zum schwersten.</p>';
+ for(var i=0;i<D2.length;i++)h+='<div class="card"><b>'+(i+1)+'. '+esc(D2[i][0])+'</b><div class="m">'+esc(D2[i][1])+'</div><div style="margin-top:4px">'+esc(D2[i][2])+'</div></div>'+eb(ebar("d",i));
+ if(EDIT)h+='<div class="eb"><button data-a="dA">＋ Übung hinzufügen</button></div>';
+ h+='<div class="row"><button class="btn" data-a="pt" data-i="3,60,30">⏱ Timer 3 × 1:00</button><button class="btn g" data-a="pt" data-i="3,120,60">⏱ Timer 3 × 2:00</button></div><button class="btn g" data-a="pv" style="margin-top:8px">▶ Partner-Videos ansehen</button><h3 class="d">Regeln</h3><div class="card"><ul class="r">';
+ for(var j=0;j<DATA.rules.length;j++)h+='<li>'+esc(DATA.rules[j])+'</li>';h+='</ul></div>'+eb('<button data-a="rulesE">✎ Regeln ändern</button>')+'<p class="m">Wenn du dich unsicher fühlst: lieber mit einem Trainer im Gym starten. Videos ersetzen keine Aufsicht beim Sparring.</p>';
+ $("main").innerHTML=h}
+function go(v,keep){view=v;var b=document.querySelectorAll("nav button");for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute("data-v")===v?"on":"";
+ var y=keep?window.pageYOffset:0;
+ if(v==="heute")rHeute();else if(v==="videos")rVideos();else if(v==="partner")rPartner();else rTimer();window.scrollTo(0,y)}
+/* ====================== AKTIONEN ====================== */
+var ACT={
+ chk:function(i){i=+i;var p=S.c.indexOf(i);if(p>-1)S.c.splice(p,1);else S.c.push(i);S.n=S.c.length;save();go("heute",true)},
+ tim:function(i){var r=DATA.rout[+i];setTimer(1,r[3],0)},
+ next:function(id){lid=id;vsub="lesson";go("videos")},
+ bk:showBackup,rs:showRestore,reset:resetAll,
+ rE:function(i){routForm(+i)},rA:function(){routForm()},rU:function(i){mut();mv(DATA.rout,+i,-1);S.c=[];S.n=0;save();saveD();go("heute",true)},rD:function(i){mut();mv(DATA.rout,+i,1);S.c=[];S.n=0;save();saveD();go("heute",true)},rX:function(i){if(confirm("Übung löschen?")){mut();DATA.rout.splice(+i,1);S.c=[];S.n=0;save();saveD();go("heute",true)}},
+ sub:function(i){vsub=i;go("videos")},mode:function(i){mode=i;go("videos",true)},cat:function(i){cat=i;go("videos")},
+ vp:function(i){var c=null;for(var k=0;k<DATA.cats.length;k++)if(DATA.cats[k].k===cat)c=DATA.cats[k];var v=c.v[+i];vplay(v[0],v[1])},
+ vE:function(i){videoForm(cat,+i)},vA:function(){videoForm(cat)},
+ vU:function(i){mut();for(var k=0;k<DATA.cats.length;k++)if(DATA.cats[k].k===cat)mv(DATA.cats[k].v,+i,-1);saveD();go("videos",true)},
+ vD:function(i){mut();for(var k=0;k<DATA.cats.length;k++)if(DATA.cats[k].k===cat)mv(DATA.cats[k].v,+i,1);saveD();go("videos",true)},
+ lopen:function(id){lid=id;vsub="lesson";go("videos")},lback:function(){vsub="les";go("videos")},
+ lnew:function(){lessonForm()},lE:function(id){lessonForm(id)},
+ lU:function(id){mut();for(var k=0;k<DATA.lessons.length;k++)if(DATA.lessons[k].id===id){mv(DATA.lessons,k,-1);break}saveD();go("videos",true)},
+ lD:function(id){mut();for(var k=0;k<DATA.lessons.length;k++)if(DATA.lessons[k].id===id){mv(DATA.lessons,k,1);break}saveD();go("videos",true)},
+ lst:function(i){var p=S.les[lid]||(S.les[lid]={st:0,er:[]});p.st=+i;save();go("videos",true)},
+ lm:function(i){lmode=i;go("videos",true)},
+ ler:function(i){i=+i;var p=S.les[lid]||(S.les[lid]={st:0,er:[]}),k=p.er.indexOf(i);if(k>-1)p.er.splice(k,1);else p.er.push(i);save();go("videos",true)},
+ ldone:function(){var p=S.les[lid]||(S.les[lid]={st:0,er:[]});p.st=p.st===3?2:3;save();go("videos",true)},
+ ltm:function(){var L=lesson(lid);setTimer(L.tm[0],L.tm[1],L.tm[2])},
+ playall:function(){var L=lesson(lid);rplay(L,0)},clip:function(i){rplay(lesson(lid),+i)},
+ lfull:function(v){var vi=vinfo(v);vplay(v,vi?vi[1]:"Video")},
+ cE:function(i){clipForm(lid,+i)},cA:function(){clipForm(lid)},
+ cU:function(i){mut();mv(lesson(lid).clips,+i,-1);saveD();go("videos",true)},cD:function(i){mut();mv(lesson(lid).clips,+i,1);saveD();go("videos",true)},
+ dE:function(i){drillForm(+i)},dA:function(){drillForm()},dU:function(i){mut();mv(DATA.drills,+i,-1);saveD();go("partner",true)},dD:function(i){mut();mv(DATA.drills,+i,1);saveD();go("partner",true)},dX:function(i){if(confirm("Übung löschen?")){mut();DATA.drills.splice(+i,1);saveD();go("partner",true)}},
+ rulesE:rulesForm,
+ pt:function(i){var a=i.split(",");setTimer(+a[0],+a[1],+a[2])},pv:function(){mode="P";vsub="all";cat="partner";go("videos")}
+};
+/* Löschen von Lektionen/Clips/Videos aus der Liste läuft über das Formular (🗑 dort) */
+document.addEventListener("click",function(e){var b=up(e.target,"data-a");if(!b)return;var a=b.getAttribute("data-a"),i=b.getAttribute("data-i");if(ACT[a])ACT[a](i)});
+$("ed").onclick=function(){EDIT=!EDIT;this.className="btn s "+(EDIT?"on":"g");this.id="ed";this.textContent=EDIT?"✎ Bearbeiten: an":"✎ Bearbeiten";go(view,true)};
+var nb=document.querySelectorAll("nav button");for(var q=0;q<nb.length;q++)nb[q].onclick=function(){var v=this.getAttribute("data-v");if(v==="videos"&&vsub==="lesson")vsub="les";go(v)};
+window.__go=go;window.__T=T;window.__S=S;window.__D=function(){return DATA};window.__ACT=ACT;window.__eval=function(x){return eval(x)};
+go("heute");
+})();
+</script>
+</body>
+</html>
